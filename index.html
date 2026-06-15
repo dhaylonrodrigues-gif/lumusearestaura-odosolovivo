@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Jogo educativo sobre microbiologia do solo e sustentabilidade agrícola - Concurso Agrinho 2026">
+    <meta name="author" content="Estudante Programação Paraná">
+    <title>🌱 Lumus - Restauração do Solo Vivo | Agrinho 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/img/lumus.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 LUMUS <span class="destaque">e a Restauração do Solo Vivo</span></h1>
+            <p class="subtitulo">"Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente"</p>
+        </header>
+
+        <main class="game-area">
+            <canvas id="soloCanvas" width="800" height="600" aria-label="Área do solo onde a bactéria Lumus se movimenta para restaurar a biodiversidade."></canvas>
+            
+            <section class="ui-panel" aria-label="Painel de Controle e Status">
+                <div class="bio-card">
+                    <h3>🌍 Biodiversidade do Solo</h3>
+                    <div class="barra-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progressoBio">
+                        <div class="barra-preenchimento" id="barraBio"></div>
+                        <span class="barra-texto" id="textoBio">0%</span>
+                    </div>
+                </div>
+
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="label">⚡ Energia Vital:</span>
+                        <span id="valEnergia" class="valor">100</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">⏱️ Tempo Restante:</span>
+                        <span id="valTempo" class="valor">90s</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">♻️ Digeridos:</span>
+                        <span id="valDigeridos" class="valor">0</span>
+                    </div>
+                </div>
+
+                <div class="aliados-container">
+                    <h4>🤝 Indicadores Biológicos Ativos</h4>
+                    <div id="aliadoMinhoca" class="aliado-card inativo">
+                        <span>🪱 Minhoca Joaquina</span>
+                        <span id="cdMinhoca" class="cd">⏳ Trancada (30% Bio)</span>
+                    </div>
+                    <div id="aliadoFungo" class="aliado-card inativo">
+                        <span>🍄 Fungo Franklin</span>
+                        <span id="cdFungo" class="cd">⏳ Trancada (60% Bio)</span>
+                    </div>
+                </div>
+
+                <div class="controles-info">
+                    <p>🎮 <strong>Controles:</strong> ← ↑ ↓ → ou WASD</p>
+                    <p>✨ <strong>Modo Visual Acessível:</strong> pressione <kbd>N</kbd></p>
+                    <p>🔄 <strong>Reiniciar:</strong> <button id="btnReiniciar" class="btn-reiniciar">Novo solo</button></p>
+                </div>
+            </section>
+        </main>
+
+        <div id="modalInstrucoes" class="modal-overlay" role="dialog" aria-modal="true">
+            <div class="modal-content help-banner">
+                <h2>🌿 Missão: Ecossistema do Solo</h2>
+                <p>Você controla a bactéria benéfica <strong>Lumus</strong>. Seu objetivo é decompor resíduos para restaurar o equilíbrio biológico do solo e permitir um futuro agrícola sustentável!</p>
+                
+                <div class="instrucoes-grid">
+                    <div class="regra-box bio-positivo">
+                        <h4>🟢 Alvos Positivos (Recuperam o Solo)</h4>
+                        <ul>
+                            <li><strong>Restos Orgânicos:</strong> +5% Bio / +8 Energia</li>
+                            <li><strong>Bioplásticos:</strong> +1% Bio / +2 Energia</li>
+                        </ul>
+                    </div>
+                    <div class="regra-box bio-negativo">
+                        <h4>🔴 Elementos Nocivos (Evite!)</h4>
+                        <ul>
+                            <li><strong>Plásticos Comuns:</strong> -3% Bio / -12 Energia</li>
+                            <li><strong>Defensivos / Toxinas:</strong> -10% Bio / -25 Energia</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="controles-help">
+                    <p>⌨️ <strong>Movimentação:</strong> Setas do Teclado ou teclas <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></p>
+                    <p>🪱 <strong>Habilidade Minhoca (30% Bio):</strong> Pressione <kbd>Z</kbd> (Teleporte de emergência)</p>
+                    <p>👁️ <strong>Acessibilidade / Contraste:</strong> Pressione <kbd>N</kbd></p>
+                </div>
+
+                <button id="btnEntendido" class="btn-primary">🌱 Iniciar Manejo do Solo</button>
+            </div>
+        </div>
+
+        <div id="mensagemGameOver" class="modal-overlay" role="dialog" aria-modal="true">
+            <div class="modal-content">
+                <h2 id="msgTitulo">🌿</h2>
+                <p id="msgTexto"></p>
+                <button id="btnReiniciarModal" class="btn-primary">🌱 Recomeçar Jornada</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Conceito original: microrganismo benéfico restaura biodiversidade do solo | Agrinho 2026 | SENAR-PR / SEED-PR</p>
+            <p>🎨 Sprites e interface em conformidade com as diretrizes de acessibilidade e front-end limpo.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
